@@ -43,8 +43,18 @@
       "url": "https://github.com/theteqmaster-cyber",
       "default_status": "active",
       "visibility": "public_visible",
-      "data_shown": "Name (Mphathisi Ndlovu), Profile README, 100+ public repos, M.P.A.S & iDevMight29K links, dev@mphathisi.com",
+      "data_shown": "Name (Mphathisi Ndlovu), Profile README, 104 public repos, LinkedIn + M.P.A.S & iDevMight29K links, dev@mphathisi.com",
       "notes": "Primary code proof-of-work hub."
+    },
+    {
+      "id": "linkedin",
+      "platform": "LinkedIn",
+      "handle": "mphathisi-ndlovu-205399371",
+      "url": "https://www.linkedin.com/in/mphathisi-ndlovu-205399371",
+      "default_status": "active",
+      "visibility": "public_visible",
+      "data_shown": "NUST Computer Science (Bulawayo, 2025–2028), Software Development Club — needs reverse link back to mphathisi.com & iDevMight29K once login is recovered",
+      "notes": "Google AI Overview previously split LinkedIn from mphathisim.vercel.app. All owned sites now link here via sameAs + rel=me; complete reverse bio link once logged back into LinkedIn."
     },
     {
       "id": "tiktok",
@@ -126,7 +136,7 @@
       "url": "https://idevmight29kblog.vercel.app",
       "repo": "https://github.com/theteqmaster-cyber/idevmight29kblog",
       "purpose": "Long-form SEO indexing journal for Zwanane, Gateway, AI & security essays",
-      "data_shown": "6 indexed articles with BlogPosting JSON-LD, author attribution to Mphathisi Ndlovu, links to GitHub repos & mphathisi.com"
+      "data_shown": "8 indexed articles with BlogPosting JSON-LD anchored to https://mphathisi.com/#person, links to GitHub repos, LinkedIn & mphathisi.com"
     },
     {
       "id": "mphathisim",
@@ -136,7 +146,7 @@
       "url": "https://mphathisim.vercel.app",
       "repo": "https://github.com/theteqmaster-cyber/mphathisim",
       "purpose": "Dedicated Team Lead & Systems Architect profile under iDevMight29K",
-      "data_shown": "Mphathisi Ndlovu (Mphatic / Teqmaster), reciprocal Person sameAs to mphathisi.com & GitHub, dev@mphathisi.com, NUST CS disambiguation"
+      "data_shown": "Mphathisi Ndlovu (Mphatic / Teqmaster), unified @id (mphathisi.com/#person), LinkedIn + GitHub + mphathisi.com rel=me links, NUST CS & Software Development Club disambiguation"
     },
     {
       "id": "siyapk",
@@ -260,6 +270,22 @@
     }
   ],
   "checklist": [
+    {
+      "id": "linkedin_reverse_bridge",
+      "category": "Google Entity Merge (High Priority — when LinkedIn login is recovered)",
+      "title": "Add mphathisi.com, Mphatic / Teqmaster & iDevMight29K (M.P.A.S) to your LinkedIn Profile",
+      "detail": "Prevents Google AI Overview from splitting your LinkedIn (NUST CS student) from mphathisim.vercel.app (Mphatic / iDevMight29K). Set Website = https://www.mphathisi.com, add iDevMight29K (M.P.A.S) under Experience, and paste this Headline/About snippet.",
+      "copy_text": "Headline: BSc Computer Science @ NUST Zimbabwe | Systems Architect & Full-Stack Engineer (Mphatic / Teqmaster) | Team Lead @ iDevMight29K (M.P.A.S)\n\nAbout addition: Also building as Mphatic / Teqmaster — Founder at M.P.A.S and Team Lead at iDevMight29K (idevmight29k.vercel.app). Portfolio: https://www.mphathisi.com | CV: https://cv.mphathisi.com | GitHub: https://github.com/theteqmaster-cyber",
+      "action_url": "https://www.linkedin.com/in/mphathisi-ndlovu-205399371"
+    },
+    {
+      "id": "gsc_reindex_merge",
+      "category": "Google Entity Merge (2 min Search Console nudge)",
+      "title": "Request Re-Indexing in Google Search Console for mphathisi.com & mphathisim.vercel.app",
+      "detail": "Forces Google to drop the old pre-Dec-30 cached snippet of mphathisim.vercel.app and pick up the unified https://mphathisi.com/#person @id + LinkedIn sameAs bridge.",
+      "copy_text": "https://www.mphathisi.com/\nhttps://cv.mphathisi.com/\nhttps://mphathisim.vercel.app/\nhttps://idevmight29k.vercel.app/",
+      "action_url": "https://search.google.com/search-console"
+    },
     {
       "id": "gh_profile_bio",
       "category": "GitHub Profile (15 sec UI edit)",
