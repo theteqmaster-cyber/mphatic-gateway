@@ -10,6 +10,7 @@ $REGISTRY_FILE = __DIR__ . '/registry.json';
 $STATE_DIR     = '/var/www/html/state';
 $STATE_FILE    = $STATE_DIR . '/profile_manager_state.json';
 $AUDIT_FILE    = $STATE_DIR . '/profile_manager_audit.json';
+$GH_CACHE_FILE = $STATE_DIR . '/profile_manager_github.json';
 $PRIVATE_FILE  = '/home/mphatic/.config/mphatic-gateway/profile_manager_private.json';
 
 if (!is_dir($STATE_DIR)) {
@@ -199,12 +200,43 @@ $state = pm_read_json($STATE_FILE, [
 $audit = pm_read_json($AUDIT_FILE, ['results' => [], 'last_full_run' => null]);
 
 if ($action === 'overview') {
+    $ghCache = pm_read_json($GH_CACHE_FILE, []);
     echo json_encode([
         'ok'       => true,
         'registry' => $registry,
         'state'    => $state,
         'audit'    => $audit,
+        'github'   => $ghCache,
     ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
+    exit;
+}
+
+if ($action === 'github_stats') {
+    if (session_status() === PHP_SESSION_ACTIVE) {
+        session_write_close();
+    }
+    $userRaw = (string)@shell_exec('curl -4 -sS --connect-timeout 5 --max-time 10 -A "MphaticProfileManager/1.0" "https://api.github.com/users/theteqmaster-cyber" 2>/dev/null');
+    $userJson = json_decode($userRaw, true) ?: [];
+
+    // Fetch first ~18KB of GitHub public contribution header (contains exact 365-day total in <1s)
+    $contribRaw = (string)@shell_exec('curl -4 -sS --connect-timeout 5 --max-time 10 -r 0-20000 -A "Mozilla/5.0" "https://github.com/users/theteqmaster-cyber/contributions" 2>/dev/null');
+    $publicContribs = 0;
+    if (preg_match('/([0-9,]+)\s+contributions?\s+in\s+the\s+last\s+year/is', $contribRaw, $cm)) {
+        $publicContribs = (int)str_replace(',', '', $cm[1]);
+    }
+
+    $ghData = [
+        'ok'                       => ($publicContribs > 0 || !empty($userJson['public_repos'])),
+        'login'                    => (string)($userJson['login'] ?? 'theteqmaster-cyber'),
+        'public_repos'             => (int)($userJson['public_repos'] ?? 0),
+        'followers'                => (int)($userJson['followers'] ?? 0),
+        'public_contributions_365' => $publicContribs,
+        'known_private_2026'       => 169,
+        'goal'                     => 1000,
+        'fetched_at'               => gmdate('Y-m-d\TH:i:s\Z'),
+    ];
+    pm_write_json($GH_CACHE_FILE, $ghData);
+    echo json_encode($ghData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
     exit;
 }
 
