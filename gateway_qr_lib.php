@@ -124,13 +124,20 @@ function gwQrDetectNetwork(bool $warmArp = false, bool $forceArp = false): array
 }
 
 function gwQrSignTicket(string $app, ?int $timestamp = null): string {
+    $secret = gwQrMasterPassword();
+    if ($secret === '') {
+        return '';
+    }
     $ts = $timestamp ?? time();
     $bucket = gmdate('Y-m-d-H', $ts);
     $scope = strtolower(trim($app)) ?: 'gateway';
-    return substr(hash_hmac('sha256', "gw_qr_pair_v1|{$scope}|{$bucket}", gwQrMasterPassword()), 0, 16);
+    return substr(hash_hmac('sha256', "gw_qr_pair_v1|{$scope}|{$bucket}", $secret), 0, 16);
 }
 
 function gwQrVerifyTicket(string $app, string $givenTicket): bool {
+    if (gwQrMasterPassword() === '') {
+        return false;
+    }
     $given = trim($givenTicket);
     if (strlen($given) !== 16 || !ctype_xdigit($given)) {
         return false;
@@ -139,7 +146,8 @@ function gwQrVerifyTicket(string $app, string $givenTicket): bool {
     $scopes = array_unique([strtolower(trim($app)), 'gateway']);
     foreach ($scopes as $scope) {
         foreach ([$now, $now - 3600] as $t) {
-            if (hash_equals(gwQrSignTicket($scope, $t), $given)) {
+            $expected = gwQrSignTicket($scope, $t);
+            if ($expected !== '' && hash_equals($expected, $given)) {
                 return true;
             }
         }

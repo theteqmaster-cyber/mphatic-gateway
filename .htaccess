@@ -2,7 +2,7 @@
 RewriteEngine On
 RewriteRule (^|/)\.git(/|$) - [F,L]
 RewriteRule (^|/)\.env(\.|$) - [F,L]
-RewriteRule \.sqlite($|-) - [F,L]
+RewriteRule \.(?:sqlite3?|db)(?:-(?:wal|shm|journal))?$ - [F,NC,L]
 RewriteRule ^(wp-login\.php|wp-admin|admin\.php|\.env|config\.php|admin_backup\.zip)$ /trap.php [L]
 </IfModule>
 
