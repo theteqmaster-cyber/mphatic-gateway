@@ -1,0 +1,304 @@
+{
+  "schema_version": 1,
+  "owner": {
+    "full_name": "Mphathisi Ndlovu",
+    "aliases": ["Mphatic", "Teqmaster", "theteqmaster-cyber", "teqmaster27"],
+    "umbrella": "M.P.A.S",
+    "collective": "iDevMight29K",
+    "institution": "NUST Zimbabwe — Department of Computer Science",
+    "location": "Bulawayo, Zimbabwe",
+    "root_anchor": "https://mphathisi.com"
+  },
+  "contacts": [
+    {
+      "id": "dev_email",
+      "type": "email",
+      "value": "dev@mphathisi.com",
+      "visibility": "public",
+      "role": "Primary Engineering, Portfolio, CV & iDevMight29K Email",
+      "shown_on": ["mphathisi.com", "cv.mphathisi.com", "idevmight29k (all 5 sites)", "GitHub Profile README"]
+    },
+    {
+      "id": "teq_email",
+      "type": "email",
+      "value": "theteqmaster@gmail.com",
+      "visibility": "public",
+      "role": "GitHub Account, Commit Attribution & Secondary Engineering Email",
+      "shown_on": ["github.com/theteqmaster-cyber", "mphathisi.com/contact.html", "cv.mphathisi.com"]
+    },
+    {
+      "id": "phone_wa",
+      "type": "phone",
+      "value": "+263 787 146 103",
+      "visibility": "selective",
+      "role": "Direct Client / Recruiter WhatsApp & Phone",
+      "shown_on": ["mphathisi.com/contact.html", "cv.mphathisi.com", "Heightdra footer"]
+    }
+  ],
+  "socials": [
+    {
+      "id": "github",
+      "platform": "GitHub",
+      "handle": "@theteqmaster-cyber",
+      "url": "https://github.com/theteqmaster-cyber",
+      "default_status": "active",
+      "visibility": "public_visible",
+      "data_shown": "Name (Mphathisi Ndlovu), Profile README, 100+ public repos, M.P.A.S & iDevMight29K links, dev@mphathisi.com",
+      "notes": "Primary code proof-of-work hub."
+    },
+    {
+      "id": "tiktok",
+      "platform": "TikTok",
+      "handle": "@teqmaster27",
+      "url": "https://www.tiktok.com/@teqmaster27",
+      "default_status": "cold",
+      "visibility": "jsonld_sameas_only",
+      "data_shown": "Linked quietly in Schema.org sameAs only (hidden from hero buttons until first post)",
+      "notes": "Cold/empty account — post 1 intro build demo (Zwanane/SoarT) & add mphathisi.com to bio before displaying publicly."
+    },
+    {
+      "id": "instagram",
+      "platform": "Instagram",
+      "handle": "@teqmaster27",
+      "url": "https://www.instagram.com/teqmaster27",
+      "default_status": "cold",
+      "visibility": "jsonld_sameas_only",
+      "data_shown": "Linked quietly in Schema.org sameAs only (hidden from hero buttons until first post)",
+      "notes": "Cold/empty account — set unified bio & pin 1 visual showcase post."
+    },
+    {
+      "id": "facebook",
+      "platform": "Facebook",
+      "handle": "teqmaster27",
+      "url": "https://www.facebook.com/teqmaster27",
+      "default_status": "cold",
+      "visibility": "jsonld_sameas_only",
+      "data_shown": "Linked quietly in Schema.org sameAs only (active profile chosen over older segmented accounts)",
+      "notes": "Main active Facebook profile (teqmaster27). Warm up with bio + link to mphathisi.com."
+    }
+  ],
+  "properties": [
+    {
+      "id": "mphathisi_com",
+      "name": "mphathisi.com",
+      "tier": 1,
+      "tier_label": "Tier 1 · Executive Hub",
+      "url": "https://www.mphathisi.com",
+      "repo": "https://github.com/theteqmaster-cyber/teqmaster",
+      "purpose": "Calm executive front door & root Schema.org #person anchor",
+      "data_shown": "Bio, selected projects, skills, dev@mphathisi.com, theteqmaster@gmail.com, +263 787 146 103, CV, iDevMight29K Blog & GitHub links, unified JSON-LD sameAs"
+    },
+    {
+      "id": "cv_mphathisi",
+      "name": "cv.mphathisi.com",
+      "tier": 1,
+      "tier_label": "Tier 1 · Executive Hub",
+      "url": "https://cv.mphathisi.com",
+      "repo": "https://github.com/theteqmaster-cyber/mphathisi",
+      "purpose": "Interactive recruiter & hackathon CV with PDF download",
+      "data_shown": "Full CV, NUST CS credentials, dev@mphathisi.com, theteqmaster@gmail.com, +263 787 146 103, GitHub, iDevMight29K links & Person JSON-LD"
+    },
+    {
+      "id": "github_profile",
+      "name": "GitHub (@theteqmaster-cyber)",
+      "tier": 2,
+      "tier_label": "Tier 2 · Proof & SEO Engine",
+      "url": "https://github.com/theteqmaster-cyber",
+      "repo": "https://github.com/theteqmaster-cyber/theteqmaster-cyber",
+      "purpose": "Complete technical index of 100+ public repos & Profile README brand map",
+      "data_shown": "Mphathisi Ndlovu Profile README, flagship repos (Zwanane, Gateway, mRead, GNResearch, SoarT), topics & links to mphathisi.com / iDevMight29K"
+    },
+    {
+      "id": "idevmight29k_hub",
+      "name": "iDevMight29K Hub",
+      "tier": 2,
+      "tier_label": "Tier 2 · Proof & SEO Engine",
+      "url": "https://idevmight29k.vercel.app",
+      "repo": "https://github.com/theteqmaster-cyber/idevmight29k",
+      "purpose": "M.P.A.S innovation foundation hub & flagship build directory",
+      "data_shown": "Org JSON-LD (iDevMight29K under MPAS), 6 flagship project links, 3 leadership profiles, dev@mphathisi.com, GitHub & mphathisi.com backlinks"
+    },
+    {
+      "id": "idevmight29k_blog",
+      "name": "iDevMight29K Blog",
+      "tier": 2,
+      "tier_label": "Tier 2 · Proof & SEO Engine",
+      "url": "https://idevmight29kblog.vercel.app",
+      "repo": "https://github.com/theteqmaster-cyber/idevmight29kblog",
+      "purpose": "Long-form SEO indexing journal for Zwanane, Gateway, AI & security essays",
+      "data_shown": "6 indexed articles with BlogPosting JSON-LD, author attribution to Mphathisi Ndlovu, links to GitHub repos & mphathisi.com"
+    },
+    {
+      "id": "mphathisim",
+      "name": "MphathisiM (Team Lead)",
+      "tier": 2,
+      "tier_label": "Tier 2 · Proof & SEO Engine",
+      "url": "https://mphathisim.vercel.app",
+      "repo": "https://github.com/theteqmaster-cyber/mphathisim",
+      "purpose": "Dedicated Team Lead & Systems Architect profile under iDevMight29K",
+      "data_shown": "Mphathisi Ndlovu (Mphatic / Teqmaster), reciprocal Person sameAs to mphathisi.com & GitHub, dev@mphathisi.com, NUST CS disambiguation"
+    },
+    {
+      "id": "siyapk",
+      "name": "SiyaPK (Product Manager)",
+      "tier": 2,
+      "tier_label": "Tier 2 · Proof & SEO Engine",
+      "url": "https://siyapk.vercel.app",
+      "repo": "https://github.com/theteqmaster-cyber/siyapk",
+      "purpose": "Co-lead profile (Siyabonga P. Khumalo) cross-linking the iDevMight29K graph",
+      "data_shown": "Shared Organization JSON-LD graph, dev@mphathisi.com, links to mphathisi.com & GitHub"
+    },
+    {
+      "id": "vongaim",
+      "name": "VongaiM (Research Lead)",
+      "tier": 2,
+      "tier_label": "Tier 2 · Proof & SEO Engine",
+      "url": "https://vongaim.vercel.app",
+      "repo": "https://github.com/theteqmaster-cyber/vongaim",
+      "purpose": "Co-lead profile (Vongai Mukwakwambi) cross-linking the iDevMight29K graph",
+      "data_shown": "Shared Organization JSON-LD graph, dev@mphathisi.com, links to mphathisi.com & GitHub"
+    },
+    {
+      "id": "okotunes",
+      "name": "Okotune(s)",
+      "tier": 3,
+      "tier_label": "Tier 3 · Live Apps & Demos",
+      "url": "https://okotunes.mphathisi.com",
+      "repo": "https://github.com/theteqmaster-cyber/okotunes",
+      "purpose": "Personal AI / audio subdomain",
+      "data_shown": "Mphathisi Ndlovu, MPAS, clickable mphathisi.com"
+    },
+    {
+      "id": "exornet",
+      "name": "EXORNET (idevmight.mphathisi.com)",
+      "tier": 3,
+      "tier_label": "Tier 3 · Live Apps & Demos",
+      "url": "https://idevmight.mphathisi.com",
+      "repo": "https://github.com/theteqmaster-cyber/exornet",
+      "purpose": "Consumer trust & anti-counterfeit shield for Zimbabwe",
+      "data_shown": "Mphathisi Ndlovu, Teqmaster, GitHub exornet link"
+    },
+    {
+      "id": "studybreak",
+      "name": "StudyBreak",
+      "tier": 3,
+      "tier_label": "Tier 3 · Live Apps & Demos",
+      "url": "https://studybreak.mphathisi.com",
+      "repo": "https://github.com/theteqmaster-cyber/studybreak",
+      "purpose": "NUST Computer Science revision hub",
+      "data_shown": "Clickable footer linking Mphathisi Ndlovu (M.P.A.S) & GitHub"
+    },
+    {
+      "id": "zimknows",
+      "name": "ZimKnows",
+      "tier": 3,
+      "tier_label": "Tier 3 · Live Apps & Demos",
+      "url": "https://zimknows.vercel.app",
+      "repo": "https://github.com/theteqmaster-cyber/zimknows",
+      "purpose": "Mobility & road safety intelligence (ZMC-NUST Hackathon 2026)",
+      "data_shown": "Clickable footer linking Mphathisi Ndlovu, iDevMight29K (M.P.A.S), and GitHub"
+    },
+    {
+      "id": "uptime",
+      "name": "Uptime Monitor",
+      "tier": 3,
+      "tier_label": "Tier 3 · Live Apps & Demos",
+      "url": "https://uptime-kohl.vercel.app",
+      "repo": "https://github.com/theteqmaster-cyber/uptime",
+      "purpose": "Public infrastructure status dashboard",
+      "data_shown": "Monitors *.mphathisi.com + iDevMight29K Hub, Blog & MphathisiM"
+    },
+    {
+      "id": "yallo",
+      "name": "Yallo AI Kids",
+      "tier": 3,
+      "tier_label": "Tier 3 · Live Apps & Demos",
+      "url": "https://yallo-one.vercel.app",
+      "repo": "https://github.com/theteqmaster-cyber/yallo",
+      "purpose": "AI-assisted guardrailed learning app for kids",
+      "data_shown": "1-line attribution footer → Mphathisi Ndlovu (M.P.A.S) & GitHub"
+    },
+    {
+      "id": "csupdates",
+      "name": "CS Updates",
+      "tier": 3,
+      "tier_label": "Tier 3 · Live Apps & Demos",
+      "url": "https://csupdates.vercel.app",
+      "repo": "https://github.com/theteqmaster-cyber/csupdates",
+      "purpose": "NUST Computer Science student updates",
+      "data_shown": "1-line attribution footer → Mphathisi Ndlovu (M.P.A.S) & GitHub"
+    },
+    {
+      "id": "safenet",
+      "name": "SafeNet Gateway MVP",
+      "tier": 3,
+      "tier_label": "Tier 3 · Live Apps & Demos",
+      "url": "https://safenet-jade.vercel.app",
+      "repo": "https://github.com/theteqmaster-cyber/Safenet",
+      "purpose": "Low-cost local network filtering MVP for student browsing",
+      "data_shown": "1-line attribution footer → Mphathisi Ndlovu, iDevMight29K & GitHub"
+    },
+    {
+      "id": "quizzit",
+      "name": "Quizzit Online Quiz",
+      "tier": 3,
+      "tier_label": "Tier 3 · Live Apps & Demos",
+      "url": "https://quizzit-online-quiz.vercel.app",
+      "repo": "https://github.com/theteqmaster-cyber/Quizzit-online-quiz",
+      "purpose": "Interactive online quiz platform",
+      "data_shown": "1-line attribution footer → Mphathisi Ndlovu (M.P.A.S) & GitHub"
+    },
+    {
+      "id": "heightdra_store",
+      "name": "Heightdra Chill Zone",
+      "tier": 3,
+      "tier_label": "Tier 3 · Live Apps & Demos",
+      "url": "https://heightdra-unofficial-nust-store.vercel.app",
+      "repo": "https://github.com/theteqmaster-cyber/heightdra-unofficial-nust-store",
+      "purpose": "NUST student mini-games portal",
+      "data_shown": "Updated canonical link → mphathisi.com & GitHub"
+    }
+  ],
+  "checklist": [
+    {
+      "id": "gh_profile_bio",
+      "category": "GitHub Profile (15 sec UI edit)",
+      "title": "Paste updated Bio, Website (https://mphathisi.com) & Company (M.P.A.S / iDevMight29K)",
+      "detail": "GitHub OAuth token lacks user-profile edit scope — paste directly at github.com/settings/profile.",
+      "copy_text": "CS @ NUST Zimbabwe · Systems Architect · M.P.A.S & Team Lead @ iDevMight29K · Building Zwanane, Mphatic Gateway & local-first AI",
+      "action_url": "https://github.com/settings/profile"
+    },
+    {
+      "id": "gh_socials",
+      "category": "GitHub Profile (15 sec UI edit)",
+      "title": "Add 4 GitHub Social Links under Profile Settings",
+      "detail": "Add: idevmight29k.vercel.app, idevmight29kblog.vercel.app, mphathisim.vercel.app, cv.mphathisi.com",
+      "copy_text": "https://idevmight29k.vercel.app\nhttps://idevmight29kblog.vercel.app\nhttps://mphathisim.vercel.app\nhttps://cv.mphathisi.com",
+      "action_url": "https://github.com/settings/profile"
+    },
+    {
+      "id": "gh_pins",
+      "category": "GitHub Profile (15 sec UI edit)",
+      "title": "Pin your 6 flagship 2026 repos on github.com/theteqmaster-cyber",
+      "detail": "Replace older Hydra/school pins with: zwanane, mphatic-gateway, idevmight29k, soart, mread, gnresearch",
+      "copy_text": "zwanane, mphatic-gateway, idevmight29k, soart, mread, gnresearch",
+      "action_url": "https://github.com/theteqmaster-cyber"
+    },
+    {
+      "id": "gh_nust_email",
+      "category": "GitHub Contribution Graph",
+      "title": "Verify your NUST student email privately in GitHub Settings → Emails",
+      "detail": "Ensures any older student commits count on your GitHub graph without exposing your student email publicly.",
+      "copy_text": "",
+      "action_url": "https://github.com/settings/emails"
+    },
+    {
+      "id": "warmup_teqmaster27",
+      "category": "Cold Social Warm-Up (@teqmaster27)",
+      "title": "Set unified bio & drop 1 pinned build post on TikTok, Instagram & Facebook (teqmaster27)",
+      "detail": "Once 1 real demo post is live on each, toggle them from Cold → Live here and enable visible buttons in iDevMight29K ecosystem.json.",
+      "copy_text": "Mphathisi Ndlovu · CS @ NUST · Systems Architect · M.P.A.S / iDevMight29K · Building Zwanane & local-first AI → mphathisi.com",
+      "action_url": "https://www.tiktok.com/@teqmaster27"
+    }
+  ]
+}

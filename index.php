@@ -1423,6 +1423,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <p>Agent Playground • Calendar • Wishlists</p>
             </a>
 
+            <!-- Profile Manager — Public Identity & Accounts Studio -->
+            <a href="/profile_manager/" class="card" id="profile-manager-gateway-card" style="border-color: rgba(56, 189, 248, 0.52); background: linear-gradient(155deg, rgba(9, 20, 34, 0.94), rgba(8, 13, 24, 0.96)); box-shadow: 0 4px 22px rgba(56, 189, 248, 0.18);">
+                <div class="icon" style="display: flex; justify-content: center; align-items: center; min-height: 42px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="38" height="38" fill="none">
+                        <defs>
+                            <linearGradient id="pmCardGrad" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#34d399" />
+                                <stop offset="55%" stop-color="#38bdf8" />
+                                <stop offset="100%" stop-color="#a78bfa" />
+                            </linearGradient>
+                        </defs>
+                        <circle cx="18" cy="12.5" r="5" stroke="url(#pmCardGrad)" stroke-width="2.2" />
+                        <path d="M8.5 29c1.8-4.8 5.4-7 9.5-7s7.7 2.2 9.5 7" stroke="url(#pmCardGrad)" stroke-width="2.2" stroke-linecap="round" />
+                        <circle cx="29" cy="9" r="3" fill="rgba(52, 211, 153, 0.25)" stroke="#34d399" stroke-width="1.8" />
+                        <circle cx="7" cy="9" r="2.5" fill="rgba(167, 139, 250, 0.25)" stroke="#a78bfa" stroke-width="1.6" />
+                    </svg>
+                </div>
+                <h3 style="color: #7dd3fc; display: flex; align-items: center; justify-content: center; gap: 6px;">
+                    Profile Manager
+                    <span style="font-size: 0.62rem; padding: 2px 6px; border-radius: 4px; background: rgba(56, 189, 248, 0.18); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.45); font-weight: 700;">
+                        IDENTITY STUDIO
+                    </span>
+                </h3>
+                <p>Public Profiles • Live Audit • @teqmaster27</p>
+            </a>
+
             <!-- Mphathisi Autonomous Agent OS Card -->
             <a href="<?php echo htmlspecialchars($mphathisi_url); ?>" class="card" id="mphathisi-gateway-card" style="border-color: rgba(99, 102, 241, 0.45); background: rgba(11, 15, 25, 0.88); box-shadow: 0 4px 20px rgba(99, 102, 241, 0.15);">
                 <div class="icon" style="display: flex; justify-content: center; align-items: center; min-height: 42px;">
