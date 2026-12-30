@@ -294,6 +294,18 @@ require_once('/var/www/html/ci_guard.php');
           </div>
         </div>
       </div>
+
+      <!-- Road to 1,000 GitHub Contributions Tracker -->
+      <div class="card" style="margin-top:16px;border-color:rgba(52,211,153,0.28);">
+        <h2>
+          <span>🚀 Road to 1,000 GitHub Contributions (@theteqmaster-cyber)</span>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span class="pill pill-green" id="ghGoalBadge">Loading...</span>
+            <button class="mini-btn" id="refreshGhBtn" onclick="refreshGithubStats(this)">↻ Sync GitHub</button>
+          </div>
+        </h2>
+        <div id="ghTrackerBody" class="muted">Click <strong>↻ Sync GitHub</strong> to fetch your live public contribution total from GitHub.</div>
+      </div>
     </section>
 
     <!-- TAB 2: Public Properties & Live Inspector -->
@@ -387,6 +399,57 @@ require_once('/var/www/html/ci_guard.php');
       const res = await fetch('/profile_manager/api.php?action=overview');
       DATA = await res.json();
       renderAll();
+      if (!DATA.github || !DATA.github.public_contributions_365) {
+        refreshGithubStats();
+      }
+    }
+
+    async function refreshGithubStats(btn = null) {
+      if (btn) { btn.disabled = true; btn.textContent = '⏳...'; }
+      try {
+        const res = await fetch('/profile_manager/api.php?action=github_stats');
+        const g = await res.json();
+        DATA.github = g;
+        renderGithubTracker();
+        if (btn) toast('Synced live GitHub contribution stats!');
+      } catch (e) {
+        if (btn) toast('GitHub sync failed: ' + e.message);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '↻ Sync GitHub'; }
+      }
+    }
+
+    function renderGithubTracker() {
+      const g = DATA.github || {};
+      const pub = Number(g.public_contributions_365 || 0);
+      const priv = Number(g.known_private_2026 || 169);
+      const goal = Number(g.goal || 1000);
+      const combined = pub + priv;
+      const pctPub = Math.min(100, Math.round((pub / goal) * 100));
+      const pctComb = Math.min(100, Math.round((combined / goal) * 100));
+      const badge = document.getElementById('ghGoalBadge');
+      const body = document.getElementById('ghTrackerBody');
+      if (!pub) {
+        badge.textContent = 'Click Sync';
+        return;
+      }
+      badge.textContent = `${pub} Public · ~${combined} Total / ${goal}`;
+      badge.className = 'pill ' + (combined >= goal ? 'pill-green' : 'pill-sky');
+      body.innerHTML = `
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:10px 0 14px;">
+          <div class="data-box"><div><strong>Public (365d Live)</strong></div><div style="font-size:1.3rem;font-weight:800;color:var(--emerald);">${pub}</div><div class="muted">${Math.max(0, goal - pub)} left (public-only)</div></div>
+          <div class="data-box"><div><strong>Private 2026 Repos</strong></div><div style="font-size:1.3rem;font-weight:800;color:var(--violet);">+${priv}</div><div class="muted">11 private repos (159 commits)</div></div>
+          <div class="data-box"><div><strong>Combined Potential</strong></div><div style="font-size:1.3rem;font-weight:800;color:var(--sky);">${combined} / ${goal}</div><div class="muted">${combined >= goal ? '🎉 Goal crossed!' : (goal - combined) + ' left w/ private enabled'}</div></div>
+          <div class="data-box"><div><strong>Public Repos</strong></div><div style="font-size:1.3rem;font-weight:800;color:#fff;">${g.public_repos || '—'}</div><div class="muted">Synced ${esc((g.fetched_at || '').replace('T',' ').slice(0,16))} UTC</div></div>
+        </div>
+        <div style="background:rgba(15,23,42,0.9);border:1px solid var(--border);border-radius:999px;height:12px;overflow:hidden;position:relative;">
+          <div style="position:absolute;inset:0;width:${pctComb}%;background:linear-gradient(90deg,rgba(167,139,250,0.45),rgba(56,189,248,0.55));border-radius:999px;"></div>
+          <div style="position:relative;height:100%;width:${pctPub}%;background:linear-gradient(90deg,#10b981,#38bdf8);border-radius:999px;"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:0.74rem;color:var(--muted);margin-top:6px;">
+          <span>Green = Public (${pctPub}%) · Purple/Blue = With Private Contributions Enabled (${pctComb}%)</span>
+          <a href="https://github.com/theteqmaster-cyber" target="_blank" rel="noopener" style="color:var(--sky);">Open GitHub Graph ↗</a>
+        </div>`;
     }
 
     async function saveState(patch) {
@@ -483,6 +546,7 @@ require_once('/var/www/html/ci_guard.php');
       renderSocials(socials, sStatus, DATA.state?.social_notes || {});
       renderContacts(contacts);
       renderChecklist(DATA.registry?.checklist || [], DATA.state?.checklist_done || {});
+      renderGithubTracker();
     }
 
     function renderProperties(props, results) {
