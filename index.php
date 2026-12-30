@@ -1182,7 +1182,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <?= $mspin_questions ?: 60 ?> EXAM Qs
                     </span>
                 </h3>
-                <p>SCS2211 &amp; SCS2212 • Worked Solutions &amp; APK</p>
+                <p>SCS2203 • SCS2209 • SCS2210 • Worked Solutions &amp; APK</p>
             </a>
 
             <!-- mBoard (Diary Whiteboard + Zero-Latency Mobile Touch Slate) -->
