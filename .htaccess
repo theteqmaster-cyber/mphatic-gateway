@@ -1,0 +1,16 @@
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule (^|/)\.git(/|$) - [F,L]
+RewriteRule (^|/)\.env(\.|$) - [F,L]
+RewriteRule \.sqlite($|-) - [F,L]
+RewriteRule ^(wp-login\.php|wp-admin|admin\.php|\.env|config\.php|admin_backup\.zip)$ /trap.php [L]
+</IfModule>
+
+# PHP overrides for uploads
+php_value upload_max_filesize 512M
+php_value post_max_size 512M
+php_value memory_limit 512M
+php_value max_execution_time 600
+php_value max_input_time 600
+php_value session.save_path "/var/www/html/state/sessions"
+

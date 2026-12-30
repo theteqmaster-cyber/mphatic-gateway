@@ -1,0 +1,50 @@
+# Mphatic Gateway Core — Git Ignore
+# Sub-applications live in their own dedicated repositories or runtime directories
+
+# Runtime secrets, state, databases & backups
+.env
+.env.*
+!.env.example
+ci.sqlite
+ci.sqlite-*
+index.php.bak
+state/
+__pycache__/
+*.pyc
+*.pyo
+*.log
+*.tmp
+
+# Dedicated sub-application repositories (tracked separately)
+ilearn_flutter/
+mboard/
+mboard_flutter/
+mflix/
+mflix_flutter/
+mkvm/
+mread/
+mread_flutter/
+mshare/
+mshare_flutter/
+mspin/
+mspin_flutter/
+mspot/
+mspot-wrapped
+mspot-wrapped/
+mspot_flutter/
+nserver/
+okum
+okum/
+qlibrary/
+reader/
+sf26/
+soart/
+
+# Binary APK distribution stubs (not source code)
+masterpi/
+wakina/
+zwanane/
+*.apk
+*.aab
+*.tar.gz
+*.zip
