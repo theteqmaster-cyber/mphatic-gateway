@@ -1,0 +1,14 @@
+[Unit]
+Description=Central Intelligence Network Monitoring Daemon
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/var/www/html
+ExecStart=/usr/bin/python3 /var/www/html/ci_network_monitor.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
