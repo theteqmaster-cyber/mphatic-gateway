@@ -27,3 +27,7 @@ The central local-first Apache/PHP/Python Gateway portal powering the **Mphatic 
    (Alternatively place it at `/etc/mphatic-gateway.env` or pass `GATEWAY_MASTER_PASSWORD` via Apache `SetEnv`.)
 2. Set `GATEWAY_MASTER_PASSWORD` and ensure `www-data` can read the file (`chmod 640` with `www-data` group, or `chmod 644` on a single-user host).
 3. Ensure `AllowOverride All` (or an Apache `<Directory>` block) protects `/.git` and `*.sqlite` if exposing the gateway beyond localhost.
+
+---
+
+*Built by **Mphathisi Ndlovu** (`Teqmaster` / `Mphatic`) under **M.P.A.S** · [mphathisi.com](https://mphathisi.com) · [iDevMight29K](https://idevmight29k.vercel.app) · [@theteqmaster-cyber](https://github.com/theteqmaster-cyber)*
