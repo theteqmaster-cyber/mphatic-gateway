@@ -153,6 +153,14 @@ try {
 $sf26_loc_k = 0;
 $sf26_projects = 0;
 
+$mcanim_tracked = 0;
+try {
+    if (is_file('/home/mphatic/Desktop/gnresearch/mcr core/data/mcrcore.db')) {
+        $acdb = new PDO('sqlite:file:/home/mphatic/Desktop/gnresearch/mcr core/data/mcrcore.db?mode=ro');
+        $mcanim_tracked = (int)$acdb->query("SELECT count(*) FROM anime_watchlist")->fetchColumn();
+    }
+} catch (Throwable $e) {}
+
 $soart_day = 0;
 $soart_cycle = 1;
 try {
@@ -1417,10 +1425,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <h3 style="color: #34d399; display: flex; align-items: center; justify-content: center; gap: 6px;">
                     MCR Core
                     <span style="font-size: 0.62rem; padding: 2px 6px; border-radius: 4px; background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45); font-weight: 700;">
-                        5 AGENTS
+                        17 AGENTS
                     </span>
                 </h3>
-                <p>Agent Playground • Calendar • Wishlists</p>
+                <p>Agent Playground • Operations • Mailboxes</p>
+            </a>
+
+            <!-- MC Anim — 7-Agent Anime Command & Seagate Studio -->
+            <a href="/mcanim/" class="card" id="mcanim-gateway-card" style="border-color: rgba(225, 29, 72, 0.52); background: linear-gradient(155deg, rgba(24, 10, 18, 0.94), rgba(10, 14, 26, 0.96)); box-shadow: 0 4px 22px rgba(225, 29, 72, 0.20);">
+                <div class="icon" style="display: flex; justify-content: center; align-items: center; min-height: 42px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="38" height="38" fill="none">
+                        <defs>
+                            <linearGradient id="mcAnimGrad" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#fb7185" />
+                                <stop offset="55%" stop-color="#e11d48" />
+                                <stop offset="100%" stop-color="#38bdf8" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M5 10.5h26M8.5 15h19M11.5 10.5V30M24.5 10.5V30M6.5 7.5c5 2 18 2 23 0" stroke="url(#mcAnimGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                        <circle cx="18" cy="22.5" r="3" fill="rgba(225, 29, 72, 0.32)" stroke="#fb7185" stroke-width="1.8" />
+                    </svg>
+                </div>
+                <h3 style="color: #fb7185; display: flex; align-items: center; justify-content: center; gap: 6px;">
+                    MC Anim
+                    <span style="font-size: 0.62rem; padding: 2px 6px; border-radius: 4px; background: rgba(225, 29, 72, 0.20); color: #fda4af; border: 1px solid rgba(225, 29, 72, 0.50); font-weight: 700;">
+                        <?= $mcanim_tracked > 0 ? ($mcanim_tracked . ' TRACKED') : '7 AGENTS' ?>
+                    </span>
+                </h3>
+                <p>Anime Radar • Link Verifier • Seagate 8x</p>
             </a>
 
             <!-- Profile Manager — Public Identity & Accounts Studio -->
