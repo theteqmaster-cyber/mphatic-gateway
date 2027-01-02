@@ -1425,7 +1425,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <h3 style="color: #34d399; display: flex; align-items: center; justify-content: center; gap: 6px;">
                     MCR Core
                     <span style="font-size: 0.62rem; padding: 2px 6px; border-radius: 4px; background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45); font-weight: 700;">
-                        17 AGENTS
+                        19 AGENTS
                     </span>
                 </h3>
                 <p>Agent Playground • Operations • Mailboxes</p>
